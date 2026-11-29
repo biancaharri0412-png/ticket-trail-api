@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # Throwaway values for the test run only. These are not real secrets.
+      DJANGO_SECRET_KEY: ci-only-secret-key-not-used-anywhere-else
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DB_ENGINE: django.db.backends.sqlite3
+      DB_NAME: db.sqlite3
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Check the project
+        run: python manage.py check
+
+      - name: Check that no migration is missing
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Run the tests with coverage
+        run: coverage run manage.py test
+
+      - name: Coverage report (fails below 80%)
+        run: coverage report --skip-empty --omit="*/tests.py,*/migrations/*,manage.py" --fail-under=80
