@@ -1,8 +1,10 @@
 # TicketTrail
 
+![CI](https://github.com/biancaharri0412-png/ticket-trail-api/actions/workflows/ci.yml/badge.svg)
+
 TicketTrail is a help desk API for small organizations such as schools, clinics, and offices. People send support requests, staff fix them, and managers see how the work is going.
 
-**Learner**: Bianca Harrison · **Student number:** 9945 · **Supervisor:** Mr. Jeff
+**Learner:** Bianca Harrison · **Student number:** 9945 · **Supervisor:** Mr. Jeff
 
 ## Problem
 
@@ -39,18 +41,19 @@ New accounts are always Requesters. Only an administrator can change a role.
 
 | Part | Technology |
 | --- | --- |
-| Language | Python 3.13 or newer |
+| Language | Python 3.14 |
 | Framework | Django 5.2 and Django REST Framework |
 | Database | SQLite for development. PostgreSQL is planned for production. |
 | Frontend | None. This is an API only. Documentation is at `/api/docs/` (Swagger). |
 | Login | Token authentication |
-| Testing | Django test framework |
+| Testing | Django test framework, with coverage.py |
+| Automation | GitHub Actions runs the tests on every push |
 
 ## Setup
 
 ### Requirements
 
-- Python 3.13 or newer
+- Python 3.14
 - Git
 
 ### Installation
@@ -137,16 +140,18 @@ Main endpoints:
 python manage.py test
 ```
 
-To see how much of the code the tests cover:
+The project has 169 automated tests. To see how much of the code they cover (currently about 98%):
 
 ```bash
 coverage run manage.py test
-coverage report
+coverage report --skip-empty --omit="*/tests.py,*/migrations/*,manage.py"
 ```
+
+The same checks run automatically on GitHub for every push and pull request.
 
 ## Demo Accounts
 
-Demo accounts are not published here. To try each role, log in to the admin site with your superuser account and add one user for each role. Ask your supervisor for the demo login details. Do not publish passwords in this file.
+Demo accounts are not published here. To try each role, log in to the admin site with your superuser account and add one user for each role. Ask your supervisor, Mr. Jeff, for the demo login details. Do not publish passwords in this file.
 
 ## Project Documents
 
